@@ -1,9 +1,11 @@
-"""Feedback Agent (FC)
+"""Feedback Agent (FC), ported from "feedback_agenacademicai (1).ipynb" (AcademicAI version).
 
-Guides a student through Tasks B -> C -> D of the spectroscopy tutorial, following FC_system_prompt.md and
+Guides a student through Section I, Tasks B -> C -> D, then Section II, Part A, Tasks A1 -> A5 of the spectroscopy
+tutorial, following FC_system_prompt.md and
 FC_knowledge_base.md (unchanged). Code adds: MA label -> FC category mapping, tracked state, calculator
 (Python evaluates the student's expressions), leak guard, max-turns stop rule, simulated students.
 
+AcademicAI has no tool calling, so only the notebook's "calculator runs in code" variant is ported.
 """
 import ast
 import json
@@ -25,6 +27,7 @@ llm = AcademicAIChat(model=config.FC_MODEL)
 FC_DIR = config.CONTENT_DIR / "feedback"
 FC_PROMPT = (FC_DIR / "FC_system_prompt.md").read_text(encoding="utf-8")
 FC_KB = (FC_DIR / "FC_knowledge_base.md").read_text(encoding="utf-8")
+FC_TUTORIAL_TEXTS = (FC_DIR / "FC_tutorial_texts.md").read_text(encoding="utf-8")   # Balmer intro + part I.A figure
 
 
 # ---------------------------------------------------------------- MA label -> FC category
@@ -157,10 +160,14 @@ def find_leaks(message, current_task, student_text, calc_results, hint_level, re
     return leaks
 
 
+# ---------------------------------------------------------------- task order
+TASK_ORDER = ["B", "C", "D", "A1", "A2", "A3", "A4", "A5"]   # Section I B-D, then Section II Part A 1-5
+
+
 # ---------------------------------------------------------------- turn output schema
 class TutorTurn(BaseModel):
     message: str = Field(description="The only part the student sees.")
-    task: Literal["B", "C", "D"] = Field(description="Task the student is working on after this message.")
+    task: Literal["B", "C", "D", "A1", "A2", "A3", "A4", "A5"] = Field(description="Task the student is working on after this message.")
     subgoal: str
     hint_level: int = Field(ge=0, le=4)
     concepts_established: List[str] = []
@@ -177,7 +184,7 @@ OUTPUT FORMAT
 Return ONLY a JSON object, no Markdown fences, no text outside it:
 {
   "message": "what the student sees",
-  "task": "B" | "C" | "D",
+  "task": "B" | "C" | "D" | "A1" | "A2" | "A3" | "A4" | "A5",
   "subgoal": "short description of the current subgoal",
   "hint_level": 0-4,
   "concepts_established": ["new concepts the student demonstrated correctly"],
@@ -192,7 +199,9 @@ Return ONLY a JSON object, no Markdown fences, no text outside it:
 - "hint_level": 0 = open task or question, 1 = reconsider an aspect, 2 = point to a relationship, principle, analogy or unit check,
   3 = explicit hint, 4 = formula or missing information given.
 - "answer_revealed_on_request": true only if the student explicitly asked for the answer and you gave it.
-- "session_complete": true only when all Task D completion criteria are met.
+- Task order: B, C, D (Section I), then A1, A2, A3, A4, A5 (Section II, Part A). When Task D is complete, continue
+  with Section II as described in FIRST RESPONSE FOR SECTION II.
+- "session_complete": true only when all Task A5 completion criteria are met.
 - Numerical expressions in the student's message are evaluated by Python and given to you as CALCULATOR RESULTS. Use those numbers and never do arithmetic yourself. If the student reports a result without an expression, ask them to write the expression they used.
 """
 
@@ -211,9 +220,10 @@ SESSION CONTEXT (internal - never reveal to the student)
 - Misconception Component classification: {state["fc_category"]}
 - The student's earlier answer to the target question (minimum number of energy levels for a spectrum with 11 lines):
   selected {state["tq1_answer"]}; reasoning: "{reasoning}"
-- Task C energy-level diagram (show it as a code block when presenting Task C):
+- Energy-level diagram of Section I, Part C (show it as a code block when presenting Task C and Task A1):
 {TASK_C_DIAGRAM}
 
+{FC_TUTORIAL_TEXTS}
 TRACKED STATE (your own notes from previous turns)
 {json.dumps(tracked, ensure_ascii=False, indent=2)}
 
@@ -273,7 +283,7 @@ def update_node(state: FAState):
     d, t = state["draft"], dict(state["tracked"])
     flags = [f"leak not fixed: {v}" for v in state["guard_violations"]]
 
-    order = "BCD"
+    order = TASK_ORDER
     new_task = d["task"]
     if order.index(new_task) - order.index(t["task"]) not in (0, 1):
         flags.append(f"task jump {t['task']}->{new_task} ignored")
@@ -288,7 +298,7 @@ def update_node(state: FAState):
     t["calc_results"] = t["calc_results"] + state["calc_results"]
     t["turns"] += 1
 
-    completed = d["session_complete"] and new_task == "D"
+    completed = d["session_complete"] and new_task == TASK_ORDER[-1]
     status = "completed" if completed else ("unresolved" if t["turns"] >= config.FC_MAX_TURNS else "in progress")
 
     history = list(state["history"])

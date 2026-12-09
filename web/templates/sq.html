@@ -3,7 +3,7 @@
 {% block content %}
 <section class="card">
   {% with eyebrow="Question 1 of 2", title="Screening question" %}{% include "_question_head.html" %}{% endwith %}
-  <p class="prompt">Explain how lines in discrete line spectra are formed.</p>
+  <p class="prompt">Explain how lines in discrete emission spectra are formed.</p>
   {% if not result %}
   <form method="post" action="/sq">
     <label for="answer">Explain:</label>

@@ -20,22 +20,22 @@ the middle, to orange and red toward the right.
 
 CATEGORIES:
 C1 Associating each line in spectrum with a single energy level in the source
-Students say that each energy level will produce its own emission line, or that each line corresponds to one energy level.
+Students say that each energy level will produce its own emission line, or that each line corresponds to one energy level. They also count similar colors or group of colors. They can also use word similar wavelenghts instead of colors.
 
 C2 Equating the energies of spectral lines and those of the energy levels in the source
-Students say that the energy of each photon associated with each spectral line equals the energy of one energy level in the source. They also say that each energy level is one photon.
+Students say that energy of each photon associated with each spectral line equals energy of one energy level in the source. They also say that each energy level is one photon.
 
 C3 Focusing on the number of distinct colors in a line spectrum, not the total number of lines
-Students count the number of different colors in the spectrum and say that the number of colors is the number of energy levels.
+Students count number of different colors in spectrum and say that number of colors is number of energy levels
 
-C4 Treating atomic transitions as always involving the ground energy level
-Students think that all transitions must go to the ground energy level, e.g. from level 2 to 1, from 3 to 1, etc.
+C4 Treating atomic transitions as always involving the ground energy level or not counting the first energy level
+Students think that all transitions must got to ground energy level, eg. From level 2 to 1, from 3 to 1, etc. Or they mention that 1st is ground level and from their answer is clear that they do not count it from that reason.
 
 C5 Using incorrect models for emission of photons
-Students say that energy levels are jumping to each other, or that energy levels are dropping, or that photons are jumping.
+Students say that energy levels are jumping to each other or that energy levels are dropping or that photons are jumping.
 
 C6 Confusing related concepts
-Students mix terms. For example, for energy levels they say they are spectral lines and vice versa. They also say that a photon is dropping between energy levels and emitting lines, e.g. saying photon instead of electron.
+Students mix terms. For example for energy levels they say that they are spectral lines and vice versa. They also say that photon is dropping between energy levels and emitting lines, eg. Saying photon instead of electron, or that photons are jumping.
 
 OTHER
 Reasoning that does not fit any of C1-C6 and is not a correct explanation. Use this for idiosyncratic, off-topic, or internally inconsistent reasoning that doesn't match a defined category.

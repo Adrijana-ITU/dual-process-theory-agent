@@ -6,7 +6,7 @@ Question given to the student:
 
 The diagram below shows the spectrum of particular gas (diagram has 11 spectral lines in it).
 
-What is the number of energy levels in each atom of the gas that could produce this spectrum?
+What is the minimum number of energy levels in each atom of the gas that could produce this spectrum?
 
 * 5
 * 6
@@ -20,15 +20,15 @@ Explain your reasoning.
 
 
 DIAGRAM SPECTRUM DESCRIPTION:
-The figure shows a horizontal dark rectangular spectrum containing 11 thin, vertical coloured lines, labelled 1 to 11 from left to right beneath the rectangle. 
+The figure shows a horizontal dark rectangular spectrum containing 11 thin, vertical coloured lines, labelled 1 to 11 from left to right beneath the rectangle.
 
-The lines are distributed unevenly across the horizontal axis. 
+The lines are distributed unevenly across the horizontal axis.
 
-Lines 1 and 2 are very close together near the far left edge, followed by line 3 after a larger gap. 
+Lines 1 and 2 are very close together near the far left edge, followed by line 3 after a larger gap.
 
-Lines 4 and 5 form another close pair, followed by line 6 farther to the right. 
+Lines 4 and 5 form another close pair, followed by line 6 farther to the right.
 
-Lines 7 and 8 form a very close pair near the centre-right. 
+Lines 7 and 8 form a very close pair near the centre-right.
 
 Lines 9 and 10 are also close together, and line 11 is isolated farther to the right, with a substantial dark region remaining beyond it before the end of the spectrum.
 
@@ -39,7 +39,11 @@ The colours progress approximately from violet and blue on the left, through gre
 CORRECT ANSWER:
 6 energy levels.
 
-Explanation: each line is formed as transition of electron from higher to lower energy level. For one line we need at least 2 energy levels. 3 energy levels can give maximum of 3 lines, 4 energy levels 6 lines, 5 energy levels 10 lines, so we need at least 6 energy levels. 
+Explanation: each line is formed when photon is emitted when electron transitions from higher to lower energy level. For one line we need at least 2 energy levels. 3 energy levels can give maximum of 3 lines, 4 energy levels 6 lines, 5 energy levels 10 lines, so we need at least 6 energy levels.
+
+
+
+
 
 
 
@@ -59,12 +63,12 @@ Classify as CORRECT when the student's explanation demonstrates the essential id
 
 
 
-* spectral lines arise from transitions between pairs of energy levels; and
-* 5 energy levels permit only 10 possible transitions, so at least 6 energy levels are required to allow 11 spectral lines.
+* spectral lines arise from electron transitions between all pairs of energy levels; and
+* at least 6 energy levels are required to allow 11 spectral lines.
 
 
 
-The student does not need to use the formula explicitly. Equivalent reasoning, such as correctly counting the possible transitions between energy levels, is acceptable.
+The student does not need to use the formula explicitly. Equivalent reasoning, such as correctly counting the possible transitions between energy levels, is acceptable. The correct reasoning is also if student reasons that with 5 energy levels one gets 10 lines.
 
 
 
@@ -95,7 +99,7 @@ Rules:
 
 
 
-* Base the classification primarily on the student's explanation, not only on the selected option.
+* Base the classification on the combination of selected option and student's explanation, not only on the selected option.
 * A correct selected option does not make an explanation CORRECT if the reasoning is incorrect or unsupported.
 * Do not infer understanding that the student has not expressed or clearly implied.
 * Do not require the student to reproduce the reference explanation word for word.

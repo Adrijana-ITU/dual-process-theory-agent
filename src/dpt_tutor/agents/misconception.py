@@ -23,14 +23,14 @@ from dpt_tutor.utils import parse_json, text_of
 llm = AcademicAIChat(model=config.MA_MODEL)
 
 # Question text, spectrum description, category table and instructions (unchanged from the notebook)
-TQ1_PROMPT = (config.CONTENT_DIR / "misconceptions" / "TQ1.md").read_text(encoding="utf-8")
+TQ1_PROMPT = (config.CONTENT_DIR / "misconception" / "TQ1.md").read_text(encoding="utf-8")
 
 
 class CategoryLabel(str, Enum):
     C1 = "C1 Associating each line in spectrum with a single energy level in the source"
     C2 = "C2 Equating the energies of spectral lines and those of the energy levels in the source"
     C3 = "C3 Focusing on the number of distinct colors in a line spectrum, not the total number of lines"
-    C4 = "C4 Treating atomic transitions as always involving the ground energy level"
+    C4 = "C4 Treating atomic transitions as always involving the ground energy level or not counting the first energy level"
     C5 = "C5 Using incorrect models for emission of photons"
     C6 = "C6 Confusing related concepts"
     OTHER = "OTHER"

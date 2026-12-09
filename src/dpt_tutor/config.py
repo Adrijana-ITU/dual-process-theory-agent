@@ -19,13 +19,13 @@ MA_REFERENCE_FILE = DATA_DIR / "students_answers_classification_gpt5_v3.xlsx"   
 ACADEMIC_AI_BASE_URL = os.getenv("ACADEMIC_AI_BASE_URL", "https://it-u-api.academic-ai.at")
 ACADEMIC_AI_CLIENT_ID = os.getenv("ACADEMIC_AI_CLIENT_ID", "")
 ACADEMIC_AI_CLIENT_SECRET = os.getenv("ACADEMIC_AI_CLIENT_SECRET", "")
-ACADEMIC_AI_MODEL = os.getenv("ACADEMIC_AI_MODEL", "gpt-5-mini")
+ACADEMIC_AI_MODEL = os.getenv("ACADEMIC_AI_MODEL", "gemini-3.1-flash-lite")
 
 DA_MODEL = os.getenv("DA_MODEL") or ACADEMIC_AI_MODEL
 MA_MODEL = os.getenv("MA_MODEL") or ACADEMIC_AI_MODEL
 FC_MODEL = os.getenv("FC_MODEL") or ACADEMIC_AI_MODEL
 
-FC_MAX_TURNS = int(os.getenv("FC_MAX_TURNS", "30"))
+FC_MAX_TURNS = int(os.getenv("FC_MAX_TURNS", "60"))
 INSTRUCTIONAL_LANGUAGE = "English"
 
 # Web app (web/app.py)

@@ -72,6 +72,20 @@ def test_calculator_results_are_given_to_the_tutor(fake_llm):
     assert "CALCULATOR RESULTS" in fake.calls[-1][-1].content
 
 
-def test_completion_only_in_task_d(fake_llm):
+def test_completion_only_in_task_a5(fake_llm):
     fake_llm(fc, turn(task="B", complete=True))
     assert fc.start_session(ROW)["status"] == "in progress"
+
+
+def test_section_ii_follows_task_d(fake_llm):
+    """B -> C -> D -> A1: completing Task D does not end the session; skipping a task is ignored."""
+    fake_llm(fc, turn(task="B"), turn(task="C"), turn(task="D", complete=True), turn(task="A2"), turn(task="A1"),
+             turn(task="A5", complete=True))
+    s = fc.start_session(ROW)
+    for msg in ("c", "d", "a2", "a1", "a5"):
+        s = fc.send(s, msg)
+        if msg == "d":
+            assert s["status"] == "in progress" and s["tracked"]["task"] == "D"
+        if msg == "a2":
+            assert s["tracked"]["task"] == "D" and "task jump D->A2 ignored" in s["log"][-1]["flags"]
+    assert s["tracked"]["task"] == "A1" and s["status"] == "in progress"   # A1 -> A5 is a jump too

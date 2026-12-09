@@ -65,10 +65,11 @@ def test_disagreement_da_decides(fake_llm, tmp_path):
 def test_tutor_completion_then_resubmit_ends_session(fake_llm, tmp_path):
     fake_llm(da, da_reply("NEEDS SUPPORT", 2), da_reply("CORRECT", 2, True))
     fake_llm(ma, ma_reply("NO EXPLANATION"))
-    fake_llm(fc, turn(task="B"), turn(task="C"), turn(task="D"), turn("Well done.", task="D", complete=True))
+    tasks = ["B", "C", "D", "A1", "A2", "A3", "A4", "A5"]
+    fake_llm(fc, *[turn(task=t) for t in tasks], turn("Well done.", task="A5", complete=True))
     o = make(tmp_path)
     s = o.submit_tq1(o.start("P04"), "8", "")
-    for msg in ("a", "b", "c"):
+    for msg in tasks:
         s = o.send(s, msg)
     assert s["fc"]["status"] == "completed" and s["step"] == "TUTOR"     # student still revises TQ1
     s = o.resubmit_tq1(s, "6", "pairs of levels")

@@ -6,7 +6,7 @@ Question given to the student:
 
 
 
-Explain how lines in discrete line spectra are formed.
+Explain how lines in discrete emission spectra are formed.
 
 
 
@@ -38,7 +38,7 @@ The response clearly communicates all essential elements:
 
 
 
-The student does not need to use exactly these words. Scientifically equivalent wording is acceptable.
+The student does not need to use exactly these words. Scientifically equivalent wording is acceptable such as: light instead of photon
 
 
 
@@ -57,11 +57,10 @@ The response:
 
 
 
-Equivalent wording (what counts for each element):
 
-* Element 2: "drops", "falls", "returns to a lower level/state", "de-excites" count as a transition from higher to lower.
-* Element 3: "emits light", "gives off light", "releases a photon" count as photon emission. "Releases energy" or "gives off energy" alone does NOT count.
-* Element 4: the energy of the photon/light must be linked to the DIFFERENCE between the two levels. "Specific energies", "certain energies" or "certain amounts of energy" alone are NOT enough.
+
+If the answer is classified as NEEDS SUPPORT provide this explanation:
+A line in a discrete spectrum is produced when an electron moves from a higher energy level to a lower energy level. During this transition, the atom emits a photon. The energy of the photon is equal to the difference in energy between the two levels. Because atoms have only specific allowed energy levels, only specific photon energies—and therefore specific spectral lines—are produced.
 
 
 
@@ -73,3 +72,4 @@ Rules:
 * Grammatical or language errors should not affect the classification if the scientific meaning is clear.
 * If a response contains both correct and incorrect statements, classify as NEEDS SUPPORT.
 * Assign exactly one category.
+

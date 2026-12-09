@@ -11,8 +11,8 @@ educator page.
 
 ```
 content/                 educator-owned text: edit these, not the code
-  questions/SQ.md, TQ1.md          DA prompts (rubric, equivalent wordings, rules)
-  misconceptions/TQ1.md            MA prompt: question, spectrum, categories C1–C6, instructions
+  diagnostic/SQ.md, TQ1.md          DA prompts (rubric, equivalent wordings, rules)
+  misconception/TQ1.md            MA prompt: question, spectrum, categories C1–C6, instructions
   feedback/FC_*.md                 FC system prompt + knowledge base (unchanged)
 data/                    student answers + the earlier GPT-5 MA run (reference)
 src/dpt_tutor/

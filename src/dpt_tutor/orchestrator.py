@@ -4,7 +4,7 @@ Flow (Study3_V3 1.docx, Fig. 1):
     SQ answer  -> DA(SQ)  -> NEEDS SUPPORT: show the fixed explanation; always continue to TQ1
     TQ1 answer -> DA(TQ1) -> CORRECT: done
                           -> NEEDS SUPPORT: MA (answer + DA result, D1) -> FC category -> FC tutor dialogue
-    tutor turns until the FC completes Task D or hits FC_MAX_TURNS
+    tutor turns until the FC completes Task A5 (after B, C, D, A1-A4) or hits FC_MAX_TURNS
     resubmit TQ1 (any time during the tutor dialogue) -> DA(TQ1) on the revised answer -> done
 The routing is plain code, not an LLM: it must be predictable and loggable (D7).
 Not yet: TQ2 retest and the DA -> MA -> FC loop (D4).

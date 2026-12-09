@@ -1,4 +1,4 @@
-"""Diagnostic Agent
+"""Diagnostic Agent (DA), ported from diagnostic_agent.ipynb.
 
 Diagnoses a student's answer to the screening question (SQ) or target question 1 (TQ1) as
 CORRECT or NEEDS SUPPORT, with a check of each rubric element (present / missing + verbatim evidence).
@@ -16,9 +16,9 @@ from dpt_tutor.utils import parse_json
 
 llm = AcademicAIChat(model=config.DA_MODEL, max_tokens=2000)
 
-QUESTIONS_DIR = config.CONTENT_DIR / "questions"
+QUESTIONS_DIR = config.CONTENT_DIR / "diagnostic"
 
-# One entry per question. The prompt text comes from content/questions/; the rest is used by the code rules.
+# One entry per question. The prompt text comes from content/diagnostic/; the rest is used by the code rules.
 # - elements: the rubric elements the LLM must check one by one (taken from the prompt files)
 # - correct_option: for multiple-choice questions; any other option can never be CORRECT
 # - support_text: fixed explanation shown when the verdict is NEEDS SUPPORT (attached by code, not generated)
@@ -43,9 +43,9 @@ QUESTION_BANK = {
     "TQ1": {
         "prompt": (QUESTIONS_DIR / "TQ1.md").read_text(encoding="utf-8"),
         "elements": {
-            "E1": "Spectral lines arise from transitions between pairs of energy levels.",
-            "E2": "5 energy levels permit only 10 possible transitions, so at least 6 energy levels are required "
-                  "for 11 spectral lines (formula not required; correct counting of transitions is equivalent).",
+            "E1": "Spectral lines arise from electron transitions between all pairs of energy levels.",
+            "E2": "At least 6 energy levels are required to allow 11 spectral lines (formula not required; correct "
+                  "counting of transitions, or reasoning that 5 energy levels give only 10 lines, is equivalent).",
         },
         "correct_option": "6",
         "support_text": None,
