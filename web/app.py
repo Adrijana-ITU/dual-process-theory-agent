@@ -33,6 +33,7 @@ orch = Orchestrator()
 
 
 def page(request: Request, name: str, **ctx) -> HTMLResponse:
+    ctx.setdefault("disable_copy_paste", config.DISABLE_COPY_PASTE)
     return templates.TemplateResponse(request, name, ctx)
 
 

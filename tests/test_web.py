@@ -73,3 +73,23 @@ def test_educator_page_off_without_password(web, monkeypatch):
     monkeypatch.setattr(config, "EDUCATOR_PASSWORD", "")
     assert "turned off" in c.get("/educator").text
     assert c.get("/educator/export.csv").url.path == "/educator"
+
+
+def test_copy_paste_protection_is_configurable(web, monkeypatch):
+    _, c = web
+    c.post("/consent", data={"choice": "agree"})
+    c.post("/login", data={"code": "P02"})
+
+    monkeypatch.setattr(config, "DISABLE_COPY_PASTE", True)
+    enabled = c.get("/q").text
+    assert 'class="copy-paste-disabled"' in enabled
+    assert "/static/clipboard-guard.js" in enabled
+    assert 'id="answer"' in enabled and "data-no-paste" in enabled
+    assert 'id="clipboard-notice"' in enabled
+    assert "Copying and pasting are disabled." in enabled
+
+    monkeypatch.setattr(config, "DISABLE_COPY_PASTE", False)
+    disabled = c.get("/q").text
+    assert 'class="copy-paste-disabled"' not in disabled
+    assert "/static/clipboard-guard.js" not in disabled
+    assert 'id="clipboard-notice"' not in disabled

@@ -27,7 +27,7 @@
       {% endfor %}
     </fieldset>
     <label for="reasoning">Explain your reasoning (if Other, write your number here too):</label>
-    <textarea id="reasoning" name="reasoning" rows="5">{{ prev.response or "" }}</textarea>
+    <textarea id="reasoning" name="reasoning" rows="5" data-no-paste>{{ prev.response or "" }}</textarea>
     {% if error %}<p class="error">{{ error }}</p>{% endif %}
     {% if tutoring %}
       <p class="muted">When you have worked with the tutor, look at your answer again. Change it if you want to,
@@ -45,7 +45,7 @@
     {% for m in state.fc.dialogue %}<div class="msg {{ m.role }}" data-md>{{ m.text }}</div>{% endfor %}
   </div>
   <form id="chat-form" class="chat-input">
-    <textarea id="chat-text" rows="2" placeholder="Type your answer, e.g. 6.62e-34*3e8/410.2e-9"></textarea>
+    <textarea id="chat-text" rows="2" placeholder="Type your answer, e.g. 6.62e-34*3e8/410.2e-9" data-no-paste></textarea>
     <button type="submit" class="btn primary">Send</button>
   </form>
   <p class="muted" id="chat-note"></p>

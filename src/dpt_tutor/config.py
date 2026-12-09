@@ -31,3 +31,6 @@ INSTRUCTIONAL_LANGUAGE = "English"
 # Web app (web/app.py)
 WEB_SECRET_KEY = os.getenv("WEB_SECRET_KEY", "")          # signs the login cookie; set a long random string
 EDUCATOR_PASSWORD = os.getenv("EDUCATOR_PASSWORD", "")    # educator page is disabled while this is empty
+DISABLE_COPY_PASTE = os.getenv("DISABLE_COPY_PASTE", "false").strip().lower() in {
+    "1", "true", "yes", "on",
+}

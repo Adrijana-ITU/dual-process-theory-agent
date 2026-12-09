@@ -68,3 +68,8 @@ python web/app.py --port 8080                  # http://127.0.0.1:8080  -> conse
                                                 # http://127.0.0.1:8080/educator  -> class overview, per-student detail, CSV
 python web/app.py --host 0.0.0.0 --port 8080   # reachable from other computers in the same network
 ```
+
+Set `DISABLE_COPY_PASTE=true` in `.env` to block copying page text and pasting or dragging text
+into student answer fields. Set it to `false` (the default) to allow these actions.
+This is a browser-side restriction and can be bypassed by users with access to browser tools or
+the page source.
