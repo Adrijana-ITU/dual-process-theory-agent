@@ -220,7 +220,8 @@ SESSION CONTEXT (internal - never reveal to the student)
 - Misconception Component classification: {state["fc_category"]}
 - The student's earlier answer to the target question (minimum number of energy levels for a spectrum with 11 lines):
   selected {state["tq1_answer"]}; reasoning: "{reasoning}"
-- Energy-level diagram of Section I, Part C (show it as a code block when presenting Task C and Task A1):
+- Energy-level diagram data from Section I, Part C. The chat displays a rendered diagram during Task C and Task A1.
+  Refer students to that diagram; do not reproduce it as ASCII art or a code block:
 {TASK_C_DIAGRAM}
 
 {FC_TUTORIAL_TEXTS}

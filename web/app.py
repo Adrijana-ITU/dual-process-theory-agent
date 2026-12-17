@@ -137,7 +137,8 @@ async def chat(request: Request):
         except Exception as e:
             return JSONResponse({"error": f"The tutor didn't answer ({e}). Please send your message again."},
                                 status_code=502)
-    return {"dialogue": state["fc"]["dialogue"], "status": state["fc"]["status"]}
+    return {"dialogue": state["fc"]["dialogue"], "status": state["fc"]["status"],
+            "task": state["fc"]["task"]}
 
 
 @app.get("/thanks", response_class=HTMLResponse)

@@ -15,6 +15,13 @@ def turn(message="What formula would you use?", task="B", hint_level=0, complete
 ROW = SimpleNamespace(student_id=74, fc_category="M1", tq1_answer="11", tq1_reasoning="11 lines")
 
 
+def test_prompt_requires_rephrasing_and_unnumbered_task_transitions():
+    prompt = fc.FC_PROMPT
+    assert "do not repeat the same answer or ask the same question again" in prompt
+    assert "do not use the tutorial's task number in student-facing text" in prompt
+    assert "“Let’s go to the next task.”" in prompt
+
+
 def test_fc_category_mapping_and_priority():
     assert fc.fc_category(["C1 Associating each line ..."]) == "M1"
     assert fc.fc_category(["C3", "C2"]) == "M2"

@@ -1,4 +1,5 @@
 import importlib.util
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -34,20 +35,29 @@ def test_full_student_flow_and_educator_page(web, fake_llm):
     mod, c = web
     fake_llm(da, da_reply("NEEDS SUPPORT", 4), da_reply("NEEDS SUPPORT", 2), da_reply("CORRECT", 2, True))
     fake_llm(ma, ma_reply("C1"))
-    fake_llm(fc, turn("Task B: which formula?"), turn("Check the units of $h/\\lambda$."))
+    fake_llm(fc, turn("Task B: which formula?"), turn("Check the units of $h/\\lambda$.", task="C"))
 
     assert "Informed consent" in c.get("/").text
     c.post("/consent", data={"choice": "agree"})
     r = c.post("/login", data={"code": "P01"})
     assert "Screening question" in r.text
     r = c.post("/sq", data={"answer": "light comes out"})
-    assert "Explanation" in r.text and "Go to the next question" in r.text
+    assert "Explanation" in r.text
+    assert "Your answer is not complete, here is the full explanation." in r.text
+    assert "Go to the next question" in r.text
     r = c.get("/q")
     assert "Target question" in r.text and 'action="/tq1"' in r.text
     r = c.post("/tq1", data={"option": "11", "reasoning": "11 lines"})
     assert "Task B: which formula?" in r.text and "Resubmit" in r.text
     j = c.post("/api/chat", json={"text": "E = h/lambda"}).json()
     assert [m["role"] for m in j["dialogue"]] == ["tutor", "student", "tutor"] and j["status"] == "in progress"
+    assert j["task"] == "C"
+    r = c.get("/q")
+    assert 'id="energy-level-diagram"' in r.text and "/static/energy-levels.svg" in r.text
+    assert 'data-task="C"' in r.text
+    diagram_tag = re.search(r'<figure id="energy-level-diagram"[^>]*>', r.text)
+    assert diagram_tag and "hidden" not in diagram_tag.group(0)
+    assert c.get("/static/energy-levels.svg").status_code == 200
     r = c.post("/tq1/resubmit", data={"option": "6", "reasoning": "pairs of levels"})
     assert "You have finished" in r.text
 

@@ -73,6 +73,9 @@ blockquote { margin: 0 0 1rem; padding: .6rem .9rem; border-left: 3px solid var(
 .msg { padding: .6rem .85rem; border-radius: 10px; max-width: 92%; overflow-wrap: anywhere; }
 .msg.tutor { background: var(--bg); border: 1px solid var(--line); align-self: flex-start; }
 .msg.student { background: var(--green-soft); border: 1px solid #c8e3bd; align-self: flex-end; white-space: pre-wrap; }
+.energy-level-figure { margin: .5rem 0; padding: .4rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.energy-level-figure img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.energy-level-figure figcaption { color: var(--muted); font-size: .82rem; text-align: center; }
 .msg p { margin: .3rem 0; }
 .msg table { border-collapse: collapse; margin: .4rem 0; }
 .msg th, .msg td { border: 1px solid var(--line); padding: .2rem .5rem; }

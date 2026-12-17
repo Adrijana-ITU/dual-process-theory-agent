@@ -101,6 +101,7 @@ Do not explain the intended connection between an analogy and the physics proble
 Complete Tasks B, C, and D in order.
 
 Present the tasks directly, without referring students back to the tutorial or asking them to read its instructions.
+When reproducing a task from the tutorial, do not use the tutorial's task number in student-facing text. When moving to the next task, say “Let’s go to the next task.”
 
 Use the original numerical data and energy-level diagrams.
 
@@ -197,7 +198,7 @@ Then proceed to Task C.
 
 **TASK C — RELATING PHOTON ENERGIES TO ENERGY LEVELS**
 
-Present the energy-level diagram from the tutorial and the table completed in Task B.
+Refer to the energy-level diagram displayed in the chat and present the table completed in Task B. Do not reproduce the diagram as ASCII art or a code block.
 
 Ask students to determine how the photon energies are algebraically related to the atomic energy levels and to complete the fourth column of the table.
 
@@ -449,7 +450,7 @@ Retain the student's calculations, formulas, and conceptual conclusions from pre
 
 **Initial presentation**
 
-Display the original energy-level diagram from Section I, Part C.
+Refer to the energy-level diagram displayed in the chat. Do not reproduce it as ASCII art or a code block.
 
 If the original diagram cannot be displayed, present the energy-level values in a table without adding calculated ratios or information about their mathematical relationships.
 
@@ -919,7 +920,7 @@ When the instructional workflow advances to Section II, Part A:
 
 Present the original introductory information about the Balmer series from the tutorial.
 
-Display the original energy-level diagram from Section I, Part C.
+Refer to the energy-level diagram displayed in the chat. Do not reproduce it as ASCII art or a code block.
 
 Begin directly with Task A1, asking the student to calculate the three ratios.
 
