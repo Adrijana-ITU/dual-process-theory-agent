@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title description">
+  <title id="title">Hydrogen energy levels</title>
+  <desc id="description">Six hydrogen energy levels from E6 at minus 0.38 electron volts to E1 at minus 13.6 electron volts. Vertical spacing is not to scale.</desc>
+  <rect width="640" height="360" rx="8" fill="#fff"/>
+  <g fill="#1d2a1a" font-family="system-ui, sans-serif" font-size="20">
+    <text x="34" y="67">E₆ = −0.38 eV</text>
+    <text x="34" y="117">E₅ = −0.54 eV</text>
+    <text x="34" y="167">E₄ = −0.85 eV</text>
+    <text x="34" y="217">E₃ = −1.5 eV</text>
+    <text x="34" y="267">E₂ = −3.4 eV</text>
+    <text x="34" y="327">E₁ = −13.6 eV</text>
+    <text x="464" y="327" font-size="16">(ground level)</text>
+  </g>
+  <g stroke="#3b8222" stroke-width="3">
+    <path d="M250 60h350M250 110h350M250 160h350M250 210h350M250 260h350M250 320h350"/>
+  </g>
+</svg>

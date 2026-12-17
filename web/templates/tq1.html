@@ -39,8 +39,14 @@
   </form>
 </section>
 {% if tutoring %}
-<section class="card chat" id="chat" data-status="{{ state.fc.status }}">
+<section class="card chat" id="chat" data-status="{{ state.fc.status }}" data-task="{{ state.fc.task }}">
   <h2>Tutor</h2>
+  <figure id="energy-level-diagram" class="energy-level-figure"
+    {% if state.fc.task not in ("C", "A1") %}hidden{% endif %}>
+    <img src="/static/energy-levels.svg"
+      alt="Hydrogen energy levels: E1 is −13.6 eV, E2 is −3.4 eV, E3 is −1.5 eV, E4 is −0.85 eV, E5 is −0.54 eV, and E6 is −0.38 eV. Spacing is not to scale.">
+    <figcaption>Hydrogen energy levels; vertical spacing is not to scale.</figcaption>
+  </figure>
   <div class="messages" id="messages" aria-live="polite">
     {% for m in state.fc.dialogue %}<div class="msg {{ m.role }}" data-md>{{ m.text }}</div>{% endfor %}
   </div>
